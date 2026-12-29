@@ -2,9 +2,13 @@
 
 A micro-tool that scores who carries the early or late pain in a distributed team call, and balances a fair 4-week rotation so the same region does not always suffer.
 
-**Live Interactive Demo: [Launch App](https://fairhours.productbyronee.me)** (proposed domain, awaiting approval, not live yet)
+**Live Interactive Demo: [Launch App](https://fairhours.productbyronee.me)**
 
 **Full Executive Portfolio: [productbyronee.me](https://productbyronee.me)**
+
+![Fair Hours desktop preview](docs/preview-desktop.png)
+
+![Fair Hours phone preview](docs/preview-phone.png)
 
 ## Overview
 
@@ -56,4 +60,4 @@ MIT, see [LICENSE](LICENSE).
 
 ## Status and honest limits
 
-Version 1.0.0, built locally and awaiting approval before any public deployment. The proposed domain above is not live yet. The rotation keeps the same weekday each week, scores are based on local start time only, and public holidays and personal availability need checking separately. Pain scores are a planning guide, not a measure of anyone's actual availability.
+Version 1.0.0 is live. The rotation keeps the same weekday each week, scores are based on local start time only, and public holidays and personal availability need checking separately. Pain scores are a planning guide, not a measure of anyone's actual availability.
