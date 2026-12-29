@@ -1,0 +1,1 @@
+{"description":"Score who carries the early or late pain in a distributed team call and balance a fair 4-week rotation.","license":"MIT","name":"fair-hours","private":true,"scripts":{"test":"node --test"},"type":"module","version":"1.0.0"}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fair Hours, share the early and late calls fairly</title>
+<meta name="description" content="Score who carries the early or late pain in a distributed team call, see the fairest slots, and balance a 4-week rotation across cities.">
+<link rel="canonical" href="https://fairhours.productbyronee.me/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fair Hours, share the early and late calls fairly">
+<meta property="og:description" content="Who carries the pain in your team call, and a fair weekly rotation so it is not always the same region.">
+<meta property="og:url" content="https://fairhours.productbyronee.me/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#071228">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%232dd4bf' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23fbbf24'/%3E%3Ccircle cx='55' cy='20' r='5' fill='%232dd4bf'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">For distributed teams</p>
+    <h1>Fair Hours</h1>
+    <p class="lede">One region should not always take the 6am or 11pm call. See who carries the pain, then rotate it fairly week by week.</p>
+    <div class="orbit-box" aria-hidden="true">
+      <svg id="orbit" viewBox="0 0 340 340" role="presentation" focusable="false">
+        <circle class="ring" cx="170" cy="170" r="58"></circle>
+        <circle class="ring" cx="170" cy="170" r="92"></circle>
+        <circle class="ring" cx="170" cy="170" r="126"></circle>
+        <circle class="ring ring-outer" cx="170" cy="170" r="152"></circle>
+        <circle class="sun" cx="170" cy="170" r="16"></circle>
+        <g id="orbit-dots" class="orbit-spin"></g>
+      </svg>
+    </div>
+    <p class="orbit-note">Your selected cities, placed around the clock by their approximate UTC offset.</p>
+    <p id="admin-badge" class="admin-badge" hidden>Admin unlocked, full access</p>
+  </header>
+
+  <section class="panel controls" aria-labelledby="controls-heading">
+    <h2 id="controls-heading">Set up your team</h2>
+    <div class="controls-row">
+      <div class="field grow">
+        <label for="city-select">Add a city</label>
+        <div class="add-row">
+          <select id="city-select"></select>
+          <button id="add-city" type="button" class="btn btn-primary">Add city</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="date-input">Meeting date</label>
+        <input id="date-input" type="date">
+      </div>
+      <div class="field">
+        <label for="duration-select">Duration</label>
+        <select id="duration-select">
+          <option value="30">30 minutes</option>
+          <option value="45">45 minutes</option>
+          <option value="60" selected>60 minutes</option>
+          <option value="90">90 minutes</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint">Choose 2 to 6 cities. Times use each city's real time zone, including daylight saving on the date you pick.</p>
+    <ul id="chips" class="chips" aria-label="Selected cities"></ul>
+    <p id="error" class="error" role="alert" aria-live="polite" hidden></p>
+  </section>
+
+  <section aria-labelledby="slots-heading">
+    <h2 id="slots-heading" class="section-title">Fairest slots on your date</h2>
+    <p class="section-sub">Pain scores the local start time. 9am to 4pm scores 0, the middle of the night scores 10, and a local weekend adds 3.</p>
+    <div id="slots" class="slot-grid"></div>
+    <p id="slots-empty" class="empty" hidden>No slots to show yet. Fix the message above and the fairest times will appear here.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="rotation-heading">
+    <h2 id="rotation-heading">A fair 4-week rotation</h2>
+    <p class="section-sub">The four weeks are chosen together so cumulative pain is shared most evenly. Early and late starts move around instead of landing on the same city.</p>
+    <div class="table-scroll">
+      <table id="rotation-table">
+        <caption class="visually-hidden">Four week rotation with local times and cumulative pain per city</caption>
+        <thead id="rotation-head"></thead>
+        <tbody id="rotation-body"></tbody>
+      </table>
+    </div>
+    <p id="rotation-empty" class="empty" hidden>The rotation will appear once at least 2 cities and a valid date are set.</p>
+    <p class="honest">Honest limits: the rotation keeps the same weekday each week, and scores are based on local start time only. Check public holidays and personal availability separately.</p>
+    <div class="actions">
+      <button id="copy-rotation" type="button" class="btn btn-primary">Copy rotation summary</button>
+      <button id="download-ics" type="button" class="btn">Download week 1 calendar file (.ics)</button>
+      <button id="download-txt" type="button" class="btn">Download rotation (.txt)</button>
+    </div>
+    <p id="copy-status" class="copy-status" aria-live="polite"></p>
+  </section>
+
+  <section id="enquiry" class="panel enquiry" aria-labelledby="enquiry-heading">
+    <h2 id="enquiry-heading">Want this set up for your whole org?</h2>
+    <p>Enquiry only, no payment taken here. Message Ronee about a custom remote-ops setup for your team's recurring calls, rotas and handover hours.</p>
+    <a class="btn btn-amber" href="https://www.linkedin.com/in/roneemedhi/" target="_blank" rel="noopener noreferrer">Send an enquiry on LinkedIn</a>
+  </section>
+
+  <footer class="footer">
+    <p>© Ronee Medhi · <a href="https://productbyronee.me/">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/">LinkedIn</a></p>
+  </footer>
+</main>
+<script src="https://auth.productbyronee.me/admin-check.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
