@@ -2,6 +2,12 @@
 
 All notable changes to Fair Hours are recorded here.
 
+## 1.1.0, 2026-12-31 (prepared, not deployed)
+
+- Light theme added alongside the original dark design, same layout, with pre-paint external theme.js, saved choice over prefers-color-scheme, WCAG AA text and 48px controls in both themes, no overlap or horizontal overflow from 320px to 2560px.
+- Numeric inputs and stored values are clamped to 0 to 1,000,000 before use, never NaN or Infinity.
+- New CSP, edge-case and theme-contrast tests.
+
 ## 1.0.0, 2026-12-29
 
 - First local build, awaiting approval before any public deployment.

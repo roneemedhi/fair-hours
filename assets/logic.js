@@ -26,8 +26,15 @@ export const DURATIONS = [30, 45, 60, 90];
 export const MIN_CITIES = 2;
 export const MAX_CITIES = 6;
 
+export function clampNumber(value, min = 0, max = 1000000, fallback = 0) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
 export function painScore(localHour, isWeekend = false) {
-  const h = ((Math.trunc(localHour) % 24) + 24) % 24;
+  const safeHour = clampNumber(localHour, -1000000, 1000000, 12);
+  const h = ((Math.trunc(safeHour) % 24) + 24) % 24;
   let pain;
   if (h >= 9 && h <= 16) pain = 0;
   else if (h === 8 || h === 17) pain = 1;
@@ -66,7 +73,7 @@ export function sanitiseSelection(value) {
 }
 
 export function sanitiseDuration(value) {
-  const n = Number(value);
+  const n = clampNumber(value, 0, 1000000, 60);
   return DURATIONS.includes(n) ? n : 60;
 }
 
@@ -172,6 +179,7 @@ export function computeSlots({ cities, dateStr }) {
  * another region always suffers.
  */
 export function buildRotation(candidates, cities, weeks = 4) {
+  weeks = Math.min(4, Math.max(1, Math.trunc(clampNumber(weeks, 0, 1000000, 4)) || 4));
   const perWeek = Array.isArray(candidates?.[0])
     ? candidates
     : Array.from({ length: weeks }, () => candidates);
@@ -236,6 +244,7 @@ function escapeIcs(text) {
 }
 
 export function generateIcs({ slot, cities, durationMin = 60, stampISO }) {
+  durationMin = clampNumber(durationMin, 0, 1000000, 60);
   const start = new Date(slot.startUtcISO);
   const end = new Date(start.getTime() + durationMin * 60000);
   const lines = slot.perCity.map((c) => `${c.name}: ${c.weekday} ${c.localLabel} (pain ${c.pain})`);
@@ -262,6 +271,7 @@ export function generateIcs({ slot, cities, durationMin = 60, stampISO }) {
 }
 
 export function rotationText(plan, cities, durationMin = 60) {
+  durationMin = clampNumber(durationMin, 0, 1000000, 60);
   const out = [
     "Fair Hours, 4-week rotation",
     `Cities: ${cities.map((c) => c.name).join(", ")}`,

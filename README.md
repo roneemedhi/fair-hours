@@ -24,6 +24,7 @@ Fair Hours is for remote founders, ops leads and distributed teams. Pick 2 to 6 
 - Greedy 4-week rotation that minimises the highest cumulative pain for any city each week, with cumulative pain shown per city.
 - Copyable rotation summary, a real .ics calendar file for the week 1 slot, and a downloadable rotation text file.
 - Selected cities and duration persist in local storage and are sanitised on load.
+- Light and dark themes with a saved choice, system preference on first visit, WCAG AA text and 48px controls in both themes.
 - No accounts, no payments, no tracking. A custom remote-ops setup is enquiry only via LinkedIn.
 
 ## Tech Stack
@@ -60,4 +61,4 @@ MIT, see [LICENSE](LICENSE).
 
 ## Status and honest limits
 
-Version 1.0.0 is live. The rotation keeps the same weekday each week, scores are based on local start time only, and public holidays and personal availability need checking separately. Pain scores are a planning guide, not a measure of anyone's actual availability.
+Version 1.1.0 is prepared in a pull request and is not live until Ronee approves that deployment. Version 1.0.0 remains live. The rotation keeps the same weekday each week, scores are based on local start time only, and public holidays and personal availability need checking separately. Pain scores are a planning guide, not a measure of anyone's actual availability.

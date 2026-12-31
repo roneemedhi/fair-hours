@@ -102,3 +102,30 @@ th{color:var(--teal)}
 }
 
 @media (max-width:640px){table{min-width:0}th,td{padding:7px 5px;font-size:.82rem;overflow-wrap:anywhere}}
+
+/* Batch 5 theme audit: AA light/dark tokens, 48px targets, overlap-free. */
+[data-theme="light"]{color-scheme:light;--bg:#eef6ff;--panel:#ffffff;--panel-2:#e6f0fb;--text:#0b1e3a;--muted:#334e6e;--teal:#0f766e;--amber:#92400e;--border:#5b7fa6;--danger:#b91c1c;--on-teal:#ffffff;--amber-bg:#fbbf24;--on-amber:#2b1d00}
+[data-theme="dark"]{color-scheme:dark;--bg:#071228;--panel:#102242;--panel-2:#0a1830;--text:#eef6ff;--muted:#c3d4e8;--teal:#2dd4bf;--amber:#fbbf24;--border:#5b8fc4;--danger:#fda4af;--on-teal:#03251f;--amber-bg:#fbbf24;--on-amber:#2b1d00}
+[data-theme="light"] body{background:radial-gradient(900px 600px at 50% -10%,rgba(15,118,110,.16),transparent 60%),radial-gradient(700px 500px at 85% 30%,rgba(251,191,36,.18),transparent 60%),linear-gradient(180deg,#ffffff 0%,var(--bg) 55%,#dbeafe 100%)}
+.theme-row{display:flex;justify-content:flex-end;margin-bottom:4px}
+.btn,select,input[type="date"],.chip button{min-height:48px}
+.btn-primary{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+.btn-amber{background:var(--amber-bg);border-color:var(--amber-bg);color:var(--on-amber)}
+.badge-low{background:var(--teal);color:var(--on-teal)}
+.badge-med{background:var(--amber-bg);color:var(--on-amber)}
+.admin-badge{color:var(--amber);border-color:var(--amber)}
+.ring{stroke:var(--border)} .ring-outer{stroke:var(--teal)} .sun{fill:var(--amber-bg)}
+.dot{fill:var(--teal);stroke:var(--panel)} .dot-label{fill:var(--text);stroke:var(--bg)}
+.panel,.slot-card{box-shadow:0 18px 40px rgba(0,0,0,.18)}
+table{min-width:0} th,td{overflow-wrap:anywhere}
+.footer a{display:inline-flex;align-items:center;min-height:48px;padding:0 6px}
+.wrap,.panel,.slot-card,.field,.controls-row>*{min-width:0}
+h1,h2,.lede,.section-sub,.city-name{overflow-wrap:break-word}
+@media (max-width:640px){
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border-bottom:2px solid var(--border);padding:10px 0}
+  td{border-bottom:0;padding:6px 4px;font-size:.95rem}
+}
+body{background-color:var(--bg)}
+input::placeholder{color:var(--muted);opacity:1}
